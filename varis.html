@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nusantara 2045: Kebangkitan Era Baru</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Times New Roman, serif;
+      font-size: 14px;
+      background: #000;
+      color: #fff;
+    }
+
+    /* Red banner */
+    .banner {
+      background-color: #EE4B2B;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 24px 32px;
+    }
+
+    h1.film-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-family: Times New Roman, serif;
+    }
+
+    .soundtrack-subtitle {
+      text-align: center;
+      font-style: italic;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .audio-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    audio {
+      width: 340px;
+    }
+	
+    hr.divider {
+      border: none;
+      border-top: 1px solid #fff;
+      margin-bottom: 14px;
+    }
+
+    /* Section headings */
+    h2.section-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-family: Times New Roman, serif;
+    }
+
+    /* Sinopsis */
+    .sinopsis p {
+      text-align: justify;
+      line-height: 1.6;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    /* Trailer */
+    .trailer-section {
+      margin-bottom: 18px;
+    }
+
+    .trailer-video-wrapper {
+      width: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trailer-video-wrapper img.galaxy-bg {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      background: #000;
+      position: relative;
+    }
+
+    .video-placeholder img {
+      width: 100%;
+      display: block;
+      max-height: 340px;
+      object-fit: cover;
+    }
+
+    .video-controls {
+      background: #222;
+      border: 1px solid #555;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .video-controls .time {
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: #ccc;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .progress-bar .filled {
+      width: 0%;
+      height: 100%;
+      background: #555;
+      border-radius: 2px;
+    }
+
+    .ctrl-icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    /* Produksi */
+    .produksi-section {
+      margin-bottom: 18px;
+    }
+
+    .produksi-cols {
+      display: flex;
+      gap: 60px;
+    }
+
+    .produksi-col h3 {
+      font-weight: bold;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      font-family: Times New Roman, serif;
+    }
+
+    .produksi-col ol {
+      margin-left: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .produksi-col ul {
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .produksi-col ul li::before {
+      content: "▪ ";
+      font-size: 12px;
+    }
+
+    /* Schedule table */
+    .schedule-section {
+      margin-bottom: 18px;
+    }
+
+    table.jadwal {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.jadwal th, table.jadwal td {
+      border: 1px solid #fff;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    table.jadwal thead tr:first-child th {
+      background: #000;
+      font-weight: bold;
+    }
+
+    table.jadwal th.waktu-header {
+      background: #000;
+    }
+
+    .imax-header {
+      background: #000;
+    }
+
+    /* Row span */
+    td.nusantara-span {
+      background: #00008B;
+    }
+
+    td.special-edition {
+      background: #880808;
+    }
+
+    td.gala {
+      background: #008000;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Form */
+    .form-section {
+      border: 1px solid #fff;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-section-title {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #000;
+      padding: 0 4px;
+      font-size: 13.5px;
+      font-weight: bold;
+      font-family: Times New Roman, serif;
+    }
+
+    .form-desc {
+      font-size: 13px;
+      margin-bottom: 12px;
+      margin-top: 6px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .form-row label {
+      width: 130px;
+      flex-shrink: 0;
+    }
+
+    .form-row .colon {
+      width: 10px;
+      flex-shrink: 0;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row select {
+      font-size: 13px;
+      padding: 2px 4px;
+      border: 1px solid #999;
+      font-family: Times New Roman, serif;
+      width: 220px;
+      background: #222;
+      color: #fff;
+    }
+
+    .form-row .radio-group,
+    .form-row .checkbox-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .form-row .radio-group label,
+    .form-row .checkbox-group label {
+      width: auto;
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 148px;
+    }
+
+    .form-buttons button {
+      padding: 3px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: Times New Roman, serif;
+      background: #333;
+      border: 1px solid #999;
+      color: #fff;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .footer p:last-child {
+      font-style: italic;
+    }
+
+    /* Play button icon */
+    .play-icon::before {
+      content: "▶";
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Red Banner -->
+  <div class="banner">
+    🚨TIKET PRE-SALE "NUSANTARA 2045" DISKON 50% PENAYANGAN PERDANA!🚨
+  </div>
+
+  <div class="container">
+
+    <!-- Title -->
+    <h1 class="film-title">NUSANTARA 2045: KEBANGKITAN ERA BARU</h1>
+    <p class="soundtrack-subtitle">Dengarkan Official Soundtrack: "Spektrum Harapan"</p>
+
+    <!-- Audio Player -->
+    <div class="audio-wrapper">
+      <audio controls>
+        <source src="soundtrack.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+      </audio>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- 1. Sinopsis -->
+    <section class="sinopsis">
+      <h2 class="section-title">1. Sinopsis Film</h2>
+      <p>
+        Pada tahun <strong>2045</strong>, dunia menghadapi krisis energi terbesar dalam sejarah manusia. Cadangan air (H<sub>2</sub>O) bersih menipis drastis, sementara emisi karbon di atmosfer mencapai angka kritis 10<sup>5</sup> ton per wilayah. <em>Tim Ekspedisi Garuda</em> yang dipimpin oleh Kapten Arya ditugaskan melakukan perjalanan antar dimensi untuk menemukan <u>Kristal Spektrum Biru</u>. Apakah masa depan Indonesia bisa diselamatkan? Atau kita hanya akan menjadi <font size="2">catatan sejarah yang terlupakan?</font size="2">
+      </p>
+    </section>
+
+    <!-- 2. Official Trailer -->
+    <section class="trailer-section">
+      <h2 class="section-title">2. Official Trailer</h2>
+      <div style="width:100%; aspect-ratio:16/9;">
+        <video width="100%" height="100%" controls style="display:block; background:#000;">
+          <source src="trailer.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video.
+        </video>
+      </div>
+    </section>
+
+    <!-- 3. Informasi Produksi -->
+    <section class="produksi-section">
+      <h2 class="section-title">3. Informasi Produksi</h2>
+      <div class="produksi-cols">
+        <div class="produksi-col">
+          <h3>Aktor Utama:</h3>
+          <ol>
+            <li>Reza Rahadian (Kapten Arya)</li>
+            <li>Chelsea Islan (Dr. Kirana)</li>
+            <li>Iko Uwais (Komandan Pasukan)</li>
+          </ol>
+        </div>
+        <div class="produksi-col">
+          <h3>Penghargaan:</h3>
+          <ul>
+            <li>Best Visual Effect - Sci-Fi Fest</li>
+            <li>Best Original Soundtrack 2026</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Jadwal Penayangan -->
+    <section class="schedule-section">
+      <h2 class="section-title">4. Jadwal Penayangan &amp; Lokasi Studio</h2>
+      <table class="jadwal">
+        <thead>
+          <tr>
+            <th rowspan="2" class="waktu-header">WAKTU</th>
+            <th colspan="2">STUDIO REGULER</th>
+            <th rowspan="2" class="imax-header">STUDIO IMAX 3D</th>
+          </tr>
+          <tr>
+            <th>Studio 1</th>
+            <th>Studio 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>13:00 - 15:00</td>
+            <td rowspan="2" class="nusantara-span">Nusantara 2045 (Sesi Utama)</td>
+            <td>Dokumenter Antariksa</td>
+            <td>Maintenance Device</td>
+          </tr>
+          <tr>
+            <td>16:00 - 18:00</td>
+            <td>Nusantara 2045 (English Sub)</td>
+            <td rowspan="2" class="special-edition">Nusantara 2045 (Special Edition)</td>
+          </tr>
+          <tr>
+            <td>19:00 - 21:00</td>
+            <td colspan="2" class="gala">GALA PREMIERE (GABUNG STUDIO 1 &amp; 2)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Form Pemesanan -->
+    <section class="form-section">
+      <span class="form-section-title">5. Form Pemesanan Tiket Pre-Sale</span>
+      <p class="form-desc">Isi formulir di bawah ini untuk memesan kursi Anda secara eksklusif:</p>
+
+      <div class="form-row">
+        <label>Nama Pemesan</label>
+        <span class="colon">:</span>
+        <input type="text" placeholder="Nama Lengkap" />
+      </div>
+
+      <div class="form-row">
+        <label>Email</label>
+        <span class="colon">:</span>
+        <input type="email" placeholder="email@domain.com" />
+      </div>
+
+      <div class="form-row">
+        <label>Kategori Tiket</label>
+        <span class="colon">:</span>
+        <div class="radio-group">
+          <label><input type="radio" name="tiket" value="reguler" checked/> Reguler 2D</label>
+          <label><input type="radio" name="tiket" value="imax"/> IMAX 3D</label>
+          <label><input type="radio" name="tiket" value="vip"/> Premiere VIP</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Pilih Lokasi</label>
+        <span class="colon">:</span>
+        <select>
+          <option>Jakarta Pusat</option>
+          <option>Jakarta Selatan</option>
+          <option>Jakarta Barat</option>
+          <option>Jakarta Timur</option>
+          <option>Jakarta Utara</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Pilihan Snack</label>
+        <span class="colon">:</span>
+        <div class="checkbox-group">
+          <label><input type="checkbox" /> Popcorn</label>
+          <label><input type="checkbox" /> Soda Large</label>
+          <label><input type="checkbox" /> Nachos</label>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit">Kirim Pesanan</button>
+        <button type="reset">Reset Form</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Copyright &copy; 2026 - Studio Nusantara Production</p>
+      <p>Project Praktikum Pemrograman Web Dasar</p>
+    </div>
+
+  </div>
+</body>
+</html>
